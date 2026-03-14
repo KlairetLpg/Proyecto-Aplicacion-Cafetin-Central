@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetín Central UCV</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="seccion-login" class="modulo-login">
+        <div class="tarjeta-login">
+            <div class="contenedor-logo">
+                <img src="imagenes/logo_ucv.png" alt="Logo UCV" class="logo-login" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Escudo_de_la_Universidad_Central_de_Venezuela.svg/512px-Escudo_de_la_Universidad_Central_de_Venezuela.svg.png'">
+            </div>
+            <h2 class="titulo-login">Cafetín Central</h2>
+            <form id="formulario-login">
+                <input type="text" id="usuario" placeholder="Tu usuario" class="input-moderno" required>
+                <input type="password" id="clave" placeholder="Contraseña" class="input-moderno" required>
+                <button type="submit" class="btn-principal">ENTRAR</button>
+            </form>
+        </div>
+    </section>
+
+    <header id="encabezado-principal">
+        <div class="contenido-header">
+            <h1>Cafetín <span>Central</span></h1>
+            <div>
+                <span id="quien-esta-conectado">Sesión:</span>
+                <button onclick="salir()" class="btn-salir">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido-app">
+        <section id="seccion-cliente" class="vista-contenedor">
+            <div class="caja-puntos">
+                <h3>Mis Puntos Acumulados</h3>
+                <div class="barra-progreso"><div id="puntos-barra" class="progreso-relleno" style="width: 75%;"></div></div>
+                <p id="puntos-texto">150 / 200 Puntos</p>
+                <button onclick="verCarrito()" class="btn-principal" style="margin-top:10px;">🛒 VER MI PEDIDO (<span id="cuenta-carrito">0</span>)</button>
+            </div>
+            <div class="grid-productos" id="lista-catalogo"></div>
+            <h3 style="margin-top:30px;">Compras Anteriores</h3>
+            <div id="lista-historial"></div>
+        </section>
+
+        <section id="seccion-cajero" class="vista-contenedor">
+            <div class="contenedor-pos">
+                <div class="catalogo-pos">
+                    <div id="productos-cajero" class="grid-productos"></div>
+                </div>
+                <div class="panel-factura">
+                    <div class="papel-ticket">
+                        <div class="cabecera-ticket"><strong>CAFETÍN CENTRAL UCV</strong><br>Ticket de Venta</div>
+                        <div id="items-factura"></div>
+                        <div class="total-factura"><span>TOTAL:</span><span>Bs. <span id="monto-total">0</span></span></div>
+                    </div>
+                    <button onclick="cobrarVenta()" class="btn-pagar">COBRAR AHORA</button>
+                    <button onclick="limpiarCaja()" style="background:#64748b; margin-top:5px;" class="btn-pagar">BORRAR TODO</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccion-admin" class="vista-contenedor">
+            <div class="caja-puntos">
+                <h3>Agregar Producto Nuevo</h3>
+                <form id="form-nuevo-producto" style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; margin-top:15px;">
+                    <input type="text" id="nombre-nuevo" placeholder="Nombre" class="input-moderno" required>
+                    <input type="number" id="precio-nuevo" placeholder="Precio Bs." class="input-moderno" required>
+                    <input type="text" id="foto-nueva" placeholder="Nombre de imagen" class="input-moderno" required>
+                    <button type="submit" class="btn-principal">Guardar</button>
+                </form>
+            </div>
+            
+            <table class="tabla-admin">
+                <thead><tr><th>Foto</th><th>Producto</th><th>Precio</th><th>Acción</th></tr></thead>
+                <tbody id="cuerpo-tabla-admin"></tbody>
+            </table>
+
+            <div class="caja-puntos" style="margin-top: 30px;">
+                <h3>Gestionar Reseñas</h3>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Control de comentarios del cafetín.</p>
+                <table class="tabla-admin">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Comentario</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-resenas"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="ventana-modal" class="modal">
+        <div class="contenido-modal">
+            <div id="cuerpo-modal"></div>
+            <button onclick="cerrarVentana()" class="btn-principal" style="background:#64748b; margin-top:10px;">VOLVER</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
